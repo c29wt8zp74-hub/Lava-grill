@@ -25,18 +25,23 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
 
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+
   const isHtmlRequest =
     event.request.mode === "navigate" ||
     event.request.destination === "document" ||
-    event.request.url.endsWith("/Lava-grill/") ||
-    event.request.url.endsWith("/index.html");
+    url.pathname.endsWith("/Lava-grill/") ||
+    url.pathname.endsWith("/index.html");
 
   if (isHtmlRequest) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
           return response;
         })
         .catch(() =>
