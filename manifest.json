@@ -1,21 +1,27 @@
 {
-  "name": "LAVA GRILL Menu",
+  "name": "LAVA GRILL | مطعم لافا جريل",
   "short_name": "LAVA GRILL",
+  "description": "منيو وطلبات مطعم لافا جريل في السويداء — وجبات يومية، باستا، بيتزا، ساندويش، سلاد",
   "start_url": "/Lava-grill/",
   "scope": "/Lava-grill/",
   "display": "standalone",
-  "background_color": "#111111",
-  "theme_color": "#111111",
+  "orientation": "portrait-primary",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#FAF6EE",
+  "theme_color": "#F4B400",
   "icons": [
     {
-      "src": "icon-192.PNG",
+      "src": "/Lava-grill/icon-192.PNG",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "icon-512.PNG",
+      "src": "/Lava-grill/icon-512.PNG",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
